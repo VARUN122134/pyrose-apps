@@ -7,11 +7,12 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies, no framework. It
 ## Files
 
 ```
-index.html          All page content (hero, promises, features, preview, future apps, contact, footer)
-assets/styles.css   All styles. Colours and fonts are at the top in :root
-assets/site.js      Site settings (brand name, Google Play link, future apps) and small page logic
-assets/favicon.svg  Browser tab icon
-.nojekyll           Tells GitHub Pages to serve the files as they are
+index.html            All page content (hero, promises, features, preview, future apps, contact, footer)
+assets/styles.css     Base styles: colours, fonts, header and hero. Edit :root at the top
+assets/sections.css   Styles for the page sections (promises, features, preview, future apps, about, footer)
+assets/site.js        Site settings (brand name, Google Play link, future apps) and small page logic
+assets/favicon.svg    Browser tab icon
+.nojekyll             Tells GitHub Pages to serve the files as they are
 ```
 
 ## Run it locally
@@ -96,7 +97,7 @@ When real screenshots exist:
 <img class="shot" src="assets/omni-convert.png" alt="OmniFile convert screen" width="540" height="1080" loading="lazy">
 ```
 
-3. Add this to `assets/styles.css`:
+3. Add this to the end of `assets/sections.css`:
 
 ```css
 .shot {
@@ -116,6 +117,8 @@ Open `assets/styles.css` and edit the values in `:root` at the top:
 - `--ember` and `--ember-2` are the orange accent.
 - `--bg`, `--surface`, `--text`, `--muted` control the dark theme.
 - `--font-display` and `--font-body` control the fonts. The fonts load from Google Fonts in `index.html`; remove those `<link>` tags to use system fonts only.
+
+Layout styles for each section live in `assets/sections.css`. Both files load in `index.html`, in that order.
 
 ## Deploy to GitHub Pages
 

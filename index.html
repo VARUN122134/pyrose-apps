@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pyrose Apps — OmniFile: one app for every file</title>
+  <meta name="description" content="Pyrose Apps by Varun C. Meet OmniFile: an Android app that converts, reads, edits and manages your files. No ads, no forced subscriptions, no daily limits, no mandatory sign-up. Offline-first.">
+  <meta name="theme-color" content="#0b0a09">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pyrose Apps — OmniFile">
+  <meta property="og:description" content="ONE APP. EVERY FILE. EVERY TOOL. An Android app from Pyrose Apps by Varun C.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path d="M12.2 2.3c.4 2.9 2.7 4.5 4.1 6.4a7.3 7.3 0 0 1 1.4 4.3 5.7 5.7 0 0 1-11.4 0c0-2 .9-3.6 2.2-4.9.2 1.5 1 2.5 2.1 3.1-.5-3.2.4-6.2 1.6-8.9Z" fill="currentColor" stroke="none"/>
+      <path d="M12 13.3c1.1 1 2 2 2 3.4a2 2 0 0 1-4 0c0-1.4.9-2.4 2-3.4Z" fill="#0b0a09" opacity=".32" stroke="none"/>
+    </symbol>
+    <symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 8h15m0 0-3.2-3.2M19 8l-3.2 3.2M20 16H5m0 0 3.2-3.2M5 16l3.2 3.2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.3 5 8 4.5 4 5v13c4-.5 6.3 0 8 1.5 1.7-1.5 4-2 8-1.5V5c-4-.5-6.3 0-8 1.5Zm0 0v13"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.6 9.4a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 8.5 3 3"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8 7 10 4-2 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2.2 2.2 4-4.2"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
+    <symbol id="i-infinite" viewBox="0 0 24 24"><path d="M18.2 8C15.6 8 13.8 12 12 12s-3.6 4-6.2 4C3.6 16 2 14.2 2 12s1.6-4 3.8-4C8.4 8 10.2 12 12 12s3.6 4 6.2 4c2.2 0 3.8-1.8 3.8-4s-1.6-4-3.8-4Z"/></symbol>
+    <symbol id="i-user-off" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.5-3.4 3-5.5 6.5-5.5 1.2 0 2.3.3 3.3.8M4 4l16 16"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.8 13.4a5 5 0 0 1 6.6.1M5.4 9.9a10 10 0 0 1 3.9-2.3M12.4 7.1a10 10 0 0 1 6.2 2.8M2.4 6.5a14.5 14.5 0 0 1 3.2-2.1M12.2 3.1a14.5 14.5 0 0 1 9.4 3.4M12 20h.01"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0 5-5m-5 5-5-5"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l11.5-7.2a.8.8 0 0 0 0-1.4L8.2 4.1A.8.8 0 0 0 7 4.8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-9.5Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/></symbol>
+  </svg>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#omnifile" aria-label="Pyrose Apps home">
+        <span class="brand-mark"><svg class="icon icon-flame" aria-hidden="true"><use href="#i-flame"/></svg></span>
+        <span class="brand-name"><span data-brand-first>Pyrose</span> <span class="brand-tail" data-brand-second>Apps</span></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#preview">Preview</a>
+        <a href="#apps">More apps</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/VARUN122134" target="_blank" rel="noopener" aria-label="Varun C on GitHub">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+        <a class="icon-btn" href="https://instagram.com/mr_varun_c" target="_blank" rel="noopener" aria-label="Varun C on Instagram">
+          <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero / OmniFile landing -->
+    <section class="hero" id="omnifile" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow-pill"><span class="dot" aria-hidden="true"></span> <span data-brand>Pyrose Apps</span> <span class="sep" aria-hidden="true">/</span> Android</p>
+          <h1 id="hero-title"><span class="h1-omni">Omni</span><span class="h1-file">File</span></h1>
+          <p class="slogan"><span>One app.</span> <span>Every file.</span> <span>Every tool.</span></p>
+          <p class="lead">OmniFile is an Android app that converts, reads, edits and manages your files in one place. It is built to work offline first, with no ads and no forced subscriptions.</p>
+
+          <div class="cta-row">
+            <a class="btn btn-ember btn-play" data-play-link aria-disabled="true">
+              <svg class="icon icon-solid" aria-hidden="true"><use href="#i-play"/></svg>
+              <span data-play-label>Google Play &middot; coming soon</span>
+            </a>
+            <a class="btn btn-ghost" href="#features">
+              Explore OmniFile
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+            </a>
+          </div>
+          <p class="play-note" data-play-note>
+            <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
+            OmniFile is not on Google Play yet. This button switches on when the app is live.
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-glow" aria-hidden="true"></div>
+
+          <div class="float-card float-a">
+            <span class="fc-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <span><strong>No ads. Ever.</strong><span>Nothing interrupts your work.</span></span>
+          </div>
+
+          <div class="phone phone-hero" role="img" aria-label="Illustration of the OmniFile app home screen with a search bar, four tool shortcuts and a recent files list.">
+            <div class="phone-screen" aria-hidden="true">
+              <div class="p-status">
+                <span>9:41</span>
+                <span class="p-status-icons">
+                  <span class="p-sig"><i></i><i></i><i></i><i></i></span>
+                  <span class="p-bat"><i></i></span>
+                </span>
+              </div>
+
+              <div class="p-appbar">
+                <span class="p-logo"><svg class="icon icon-flame"><use href="#i-flame"/></svg></span>
+                <span class="p-name">OmniFile</span>
+                <span class="p-iconbtn"><svg class="icon"><use href="#i-search"/></svg></span>
+              </div>
+
+              <div class="p-search"><svg class="icon"><use href="#i-search"/></svg> Search files</div>
+
+              <div class="p-tools">
+                <div class="p-tool is-on"><svg class="icon"><use href="#i-convert"/></svg><span>Convert</span></div>
+                <div class="p-tool"><svg class="icon"><use href="#i-book"/></svg><span>Read</span></div>
+                <div class="p-tool"><svg class="icon"><use href="#i-edit"/></svg><span>Edit</span></div>
+                <div class="p-tool"><svg class="icon"><use href="#i-folder"/></svg><span>Manage</span></div>
+              </div>
+
+              <div class="p-head"><span>Recent files</span><span class="p-more">See all</span></div>
+
+              <ul class="p-files">
+                <li>
+                  <span class="chip chip-pdf">PDF</span>
+                  <span class="p-file-text"><strong>Semester notes.pdf</strong><span>PDF &middot; 2.4 MB</span></span>
+                  <svg class="icon p-chev"><use href="#i-chevron"/></svg>
+                </li>
+                <li>
+                  <span class="chip chip-doc">DOC</span>
+                  <span class="p-file-text"><strong>Resume.docx</strong><span>Document &middot; 84 KB</span></span>
+                  <svg class="icon p-chev"><use href="#i-chevron"/></svg>
+                </li>
+                <li>
+                  <span class="chip chip-img">IMG</span>
+                  <span class="p-file-text"><strong>Poster.png</strong><span>Image &middot; 3.1 MB</span></span>
+                  <svg class="icon p-chev"><use href="#i-chevron"/></svg>
+                </li>
+                <li>
+                  <span class="chip chip-vid">VID</span>
+                  <span class="p-file-text"><strong>Demo clip.mp4</strong><span>Video &middot; 18 MB</span></span>
+                  <svg class="icon p-chev"><use href="#i-chevron"/></svg>
+                </li>
+              </ul>
+
+              <div class="p-tabbar">
+                <span class="is-on"><svg class="icon"><use href="#i-home"/></svg>Home</span>
+                <span><svg class="icon"><use href="#i-convert"/></svg>Convert</span>
+                <span><svg class="icon"><use href="#i-book"/></svg>Read</span>
+                <span><svg class="icon"><use href="#i-folder"/></svg>Files</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-b">
+            <span class="fc-icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg></span>
+            <span><strong>Offline-first</strong><span>No connection needed.</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promises -->
+    <section class="promises" id="promises" aria-labelledby="promises-title">
+      <div class="container">
+        <div class="section-head section-head-stack">
+          <p class="kicker">The promise</p>
+          <h2 id="promises-title">Built without the annoying parts.</h2>
+          <p class="section-sub">Five simple promises behind OmniFile.</p>
+        </div>
+        <ul class="promise-grid">
+          <li class="promise">
+            <svg class="icon" aria-hidden="true"><use href="#i-ban"/></svg>
+            <h3>No ads</h3>
+            <p>Nothing pops up. Nothing interrupts your work.</p>
+          </li>
+          <li class="promise">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <h3>No forced subscriptions</h3>
+            <p>No subscription is forced on you to use the app.</p>
+          </li>
+          <li class="promise">
+            <svg class="icon" aria-hidden="true"><use href="#i-infinite"/></svg>
+            <h3>No daily limits</h3>
+            <p>Use the tools as often as you need. No counters.</p>
+          </li>
+          <li class="promise">
+            <svg class="icon" aria-hidden="true"><use href="#i-user-off"/></svg>
+            <h3>No mandatory sign-up</h3>
+            <p>Open the app and start. No account is required.</p>
+          </li>
+          <li class="promise">
+            <svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg>
+            <h3>Offline-first</h3>
+            <p>Designed to work without an internet connection.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <p class="kicker">01 &mdash; What it does</p>
+            <h2 id="features-title">Four tools. One app.</h2>
+          </div>
+          <p class="section-sub">OmniFile brings the everyday file jobs into a single Android app, so you stop jumping between tools.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="fv fv-convert" aria-hidden="true">
+              <div class="fv-flow">
+                <span class="fv-file"><span class="chip chip-doc">DOC</span> report.docx</span>
+                <span class="fv-arrow"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                <span class="fv-file is-target"><span class="chip chip-ember">PDF</span> report.pdf</span>
+              </div>
+              <div class="fv-track"><span></span></div>
+            </div>
+            <h3>Universal file converter</h3>
+            <p>Change a file into the format you need, without hunting for another app.</p>
+          </article>
+
+          <article class="feature">
+            <div class="fv fv-read" aria-hidden="true">
+              <div class="paper paper-back"></div>
+              <div class="paper paper-front">
+                <span class="paper-kicker">Chapter 2</span>
+                <span class="paper-title"></span>
+                <span class="paper-line"></span>
+                <span class="paper-line is-short"></span>
+                <span class="paper-line"></span>
+                <span class="paper-line is-highlight"></span>
+                <span class="paper-line is-short"></span>
+              </div>
+            </div>
+            <h3>Reader</h3>
+            <p>Open and read your documents in one clean, calm place.</p>
+          </article>
+
+          <article class="feature">
+            <div class="fv fv-edit" aria-hidden="true">
+              <div class="edit-sheet">
+                <span class="edit-line"></span>
+                <span class="edit-line is-mid"></span>
+                <span class="edit-line is-caret"><i></i></span>
+                <span class="edit-line is-short"></span>
+                <span class="edit-line is-mid"></span>
+              </div>
+              <span class="edit-fab"><svg class="icon"><use href="#i-edit"/></svg></span>
+            </div>
+            <h3>Editor</h3>
+            <p>Make changes to your files and save them, all in the same app.</p>
+          </article>
+
+          <article class="feature">
+            <div class="fv fv-manage" aria-hidden="true">
+              <ul class="manage-list">
+                <li><span class="manage-ic is-ember"><svg class="icon"><use href="#i-folder"/></svg></span> Documents <svg class="icon manage-chev"><use href="#i-chevron"/></svg></li>
+                <li><span class="manage-ic is-blue"><svg class="icon"><use href="#i-folder"/></svg></span> Images <svg class="icon manage-chev"><use href="#i-chevron"/></svg></li>
+                <li><span class="manage-ic is-green"><svg class="icon"><use href="#i-folder"/></svg></span> Videos <svg class="icon manage-chev"><use href="#i-chevron"/></svg></li>
+              </ul>
+            </div>
+            <h3>File manager</h3>
+            <p>Find, sort and organize the files on your phone with less clutter.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preview -->
+    <section class="preview" id="preview" aria-labelledby="preview-title">
+      <div class="container">
+        <div class="section-head section-head-stack">
+          <p class="kicker">02 &mdash; A first look</p>
+          <h2 id="preview-title">A clean screen for every job.</h2>
+          <p class="section-sub">Illustrations of the OmniFile interface. Real screenshots will replace them when the app is ready.</p>
+        </div>
+
+        <div class="previews" role="group" aria-label="OmniFile interface illustrations" tabindex="0">
+          <article class="preview-card">
+            <div class="mini-phone" aria-hidden="true">
+              <div class="mini-screen">
+                <div class="m-appbar"><span class="m-logo"><svg class="icon"><use href="#i-convert"/></svg></span> Convert</div>
+                <span class="m-label">From</span>
+                <div class="m-file">
+                  <span class="chip chip-doc">DOCX</span>
+                  <span class="m-file-text"><strong>Project report.docx</strong><span>1.2 MB</span></span>
+                </div>
+                <span class="m-arrow"><svg class="icon"><use href="#i-arrow-down"/></svg></span>
+                <span class="m-label">To</span>
+                <div class="m-formats">
+                  <span class="is-on">PDF</span><span>TXT</span><span>HTML</span>
+                </div>
+                <div class="m-btn">Convert</div>
+                <div class="m-hint"><svg class="icon"><use href="#i-check"/></svg> Saved on your device</div>
+              </div>
+            </div>
+            <div class="preview-caption">
+              <h3>Convert</h3>
+              <p>Pick a file, pick a format, and go.</p>
+            </div>
+          </article>
+
+          <article class="preview-card">
+            <div class="mini-phone" aria-hidden="true">
+              <div class="mini-screen">
+                <div class="m-appbar"><span class="m-logo"><svg class="icon"><use href="#i-book"/></svg></span> Reader</div>
+                <div class="m-paper">
+                  <span class="m-paper-kicker">Chapter 2</span>
+                  <span class="m-paper-title"></span>
+                  <span class="m-paper-line"></span>
+                  <span class="m-paper-line is-mid"></span>
+                  <span class="m-paper-line"></span>
+                  <span class="m-paper-line is-highlight"></span>
+                  <span class="m-paper-line is-short"></span>
+                  <span class="m-paper-line is-mid"></span>
+                </div>
+                <div class="m-readfoot">
+                  <span>Page 6 of 24</span>
+                  <span class="m-bar"><i></i></span>
+                </div>
+              </div>
+            </div>
+            <div class="preview-caption">
+              <h3>Read</h3>
+              <p>A calm reading view for your documents.</p>
+            </div>
+          </article>
+
+          <article class="preview-card">
+            <div class="mini-phone" aria-hidden="true">
+              <div class="mini-screen">
+                <div class="m-appbar"><span class="m-logo"><svg class="icon"><use href="#i-folder"/></svg></span> Files</div>
+                <div class="m-search"><svg class="icon"><use href="#i-search"/></svg> Search files</div>
+                <ul class="m-folders">
+                  <li><span class="manage-ic is-ember"><svg class="icon"><use href="#i-folder"/></svg></span> Documents <svg class="icon m-chev"><use href="#i-chevron"/></svg></li>
+                  <li><span class="manage-ic is-blue"><svg class="icon"><use href="#i-folder"/></svg></span> Images <svg class="icon m-chev"><use href="#i-chevron"/></svg></li>
+                  <li><span class="manage-ic is-green"><svg class="icon"><use href="#i-folder"/></svg></span> Videos <svg class="icon m-chev"><use href="#i-chevron"/></svg></li>
+                  <li><span class="manage-ic is-violet"><svg class="icon"><use href="#i-folder"/></svg></span> Audio <svg class="icon m-chev"><use href="#i-chevron"/></svg></li>
+                </ul>
+                <div class="m-hint"><svg class="icon"><use href="#i-phone"/></svg> Stored on your device</div>
+              </div>
+            </div>
+            <div class="preview-caption">
+              <h3>Manage</h3>
+              <p>Keep your files sorted and easy to find.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future apps -->
+    <section class="future" id="apps" aria-labelledby="future-title">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <p class="kicker">03 &mdash; What is next</p>
+            <h2 id="future-title">One app is just the start.</h2>
+          </div>
+          <p class="section-sub">More apps from <span data-brand>Pyrose Apps</span> will appear here as they are built. This list is ready to grow.</p>
+        </div>
+
+        <div class="future-grid" id="future-apps">
+          <!-- App cards are added here from assets/site.js (FUTURE_APPS) -->
+          <a class="future-card future-follow" href="https://github.com/VARUN122134" target="_blank" rel="noopener">
+            <span class="future-tag">Stay close</span>
+            <h3>Follow the build on GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></h3>
+            <p>See new apps and works in progress from Varun C as they go up.</p>
+          </a>
+        </div>
+        <noscript>
+          <p class="future-noscript">More apps will be listed here soon. Follow <a href="https://github.com/VARUN122134">github.com/VARUN122134</a> to see new work.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- About / Contact -->
+    <section class="about" id="contact" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="kicker">04 &mdash; Who builds this</p>
+          <h2 id="about-title">Built by Varun C.</h2>
+          <p>Varun C is an Electronics and Communication Engineering student at Anna University, Ariyalur. He is the founder of MOON &amp; Pyrose and builds apps under the <span data-brand>Pyrose Apps</span> name.</p>
+          <p>Have a question, or an idea for the next app? Reach out on GitHub or Instagram.</p>
+        </div>
+
+        <div class="contact-links">
+          <a class="contact-card" href="https://github.com/VARUN122134" target="_blank" rel="noopener">
+            <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></span>
+            <span class="contact-text"><strong>GitHub</strong><span>@VARUN122134</span></span>
+            <svg class="icon contact-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a class="contact-card" href="https://instagram.com/mr_varun_c" target="_blank" rel="noopener">
+            <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></span>
+            <span class="contact-text"><strong>Instagram</strong><span>@mr_varun_c</span></span>
+            <svg class="icon contact-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#omnifile" aria-label="Back to top">
+          <span class="brand-mark"><svg class="icon icon-flame" aria-hidden="true"><use href="#i-flame"/></svg></span>
+          <span class="brand-name"><span data-brand-first>Pyrose</span> <span class="brand-tail" data-brand-second>Apps</span></span>
+        </a>
+        <p>&copy; <span id="year">2026</span> <span data-brand>Pyrose Apps</span>. Built by Varun C.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#features">OmniFile</a>
+        <a href="#preview">Preview</a>
+        <a href="#apps">More apps</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

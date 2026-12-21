@@ -13,6 +13,11 @@ const SITE = {
   // Leave as "" to show "Google Play · coming soon" (button off).
   // Paste the real Google Play link to switch the button on.
   playStoreUrl: "",
+
+  // OmniFile APK download button.
+  // Paste the URL of the latest APK release asset here (see README).
+  // Leave as "" to hide the Download APK button.
+  apkUrl: "https://github.com/VARUN122134/pyrose-apps/releases/download/v1.0.0-omnifile/app-debug.apk",
 };
 
 /* Future apps. Add one object per app to show a card in the "More apps"
@@ -43,6 +48,7 @@ const FUTURE_APPS = [
   "use strict";
 
   var fullBrand = (SITE.brandFirst + " " + SITE.brandSecond).trim();
+  var fullBrandLower = fullBrand.charAt(0).toLowerCase() + fullBrand.slice(1);
 
   // Brand name
   document.querySelectorAll("[data-brand]").forEach(function (el) {
@@ -84,6 +90,21 @@ const FUTURE_APPS = [
         event.preventDefault();
       });
     }
+  });
+
+  // APK download button: hidden while apkUrl is empty, live when it is set.
+  var apkUrl = (SITE.apkUrl || "").trim();
+  document.querySelectorAll("[data-apk-link]").forEach(function (el) {
+    if (apkUrl) {
+      el.setAttribute("href", apkUrl);
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener");
+    } else {
+      el.hidden = true;
+    }
+  });
+  document.querySelectorAll("[data-apk-note]").forEach(function (note) {
+    note.hidden = !apkUrl;
   });
 
   // Future apps list

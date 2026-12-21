@@ -17,7 +17,7 @@ const SITE = {
   // OmniFile APK download button.
   // Paste the URL of the latest APK release asset here (see README).
   // Leave as "" to hide the Download APK button.
-  apkUrl: "https://github.com/VARUN122134/pyrose-apps/releases/download/v1.0.0-omnifile/app-debug.apk",
+  apkUrl: "https://github.com/VARUN122134/pyrose-apps/releases/download/v1.0.1-omnifile/OmniFile-v1.0.1.apk",
 };
 
 /* Future apps. Add one object per app to show a card in the "More apps"

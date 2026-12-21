@@ -67,13 +67,13 @@ When you upload a new release APK:
 1. Open `assets/site.js` and change `apkUrl` to the new release asset link:
 
 ```js
-apkUrl: "https://github.com/VARUN122134/pyrose-apps/releases/download/v1.1.0-omnifile/app-debug.apk",
+apkUrl: "https://github.com/VARUN122134/pyrose-apps/releases/download/v1.0.1-omnifile/OmniFile-v1.0.1.apk",
 ```
 
-2. In `index.html`, update the text under the button (version and size) if they changed:
+2. In `index.html`, update the text under the button (version, size and Android version) if they changed:
 
 ```html
-<p class="play-note apk-note" data-apk-note>Direct APK install. Version 1.0.0. About 88 MB.</p>
+<p class="play-note apk-note" data-apk-note>Direct APK install. Version 1.0.1. About 73 MB. Needs Android 8.0 or newer.</p>
 ```
 
 3. Optional: change the `download` file name on the same button in `index.html`.
@@ -168,4 +168,4 @@ The site also works on any other static host (Netlify, Cloudflare Pages, Vercel,
 - Do not add app features, prices, release dates or download links that do not exist.
 - Do not say an app is on Google Play until it is live there.
 - Keep the "not on Google Play yet" note until the button is switched on.
-- Keep the APK note (version and size) correct when you upload a new APK. It is a debug build, so say so if you mention the build type.
+- Keep the APK note (version, size and Android version) correct when you upload a new APK.

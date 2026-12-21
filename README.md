@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies, no framework. It
 index.html            All page content (hero, promises, features, preview, future apps, contact, footer)
 assets/styles.css     Base styles: colours, fonts, header and hero. Edit :root at the top
 assets/sections.css   Styles for the page sections (promises, features, preview, future apps, about, footer)
-assets/site.js        Site settings (brand name, Google Play link, future apps) and small page logic
+assets/site.js        Site settings (brand name, Google Play link, APK link, future apps) and small page logic
 assets/favicon.svg    Browser tab icon
 .nojekyll             Tells GitHub Pages to serve the files as they are
 ```
@@ -57,6 +57,30 @@ playStoreUrl: "https://play.google.com/store/apps/details?id=...",
 3. Save and reload. The button becomes a live link that says **"Get OmniFile on Google Play"**, opens in a new tab, and the note under it hides.
 
 To switch it off again, set `playStoreUrl` back to `""`.
+
+## Update the APK download link
+
+The **Download APK** button in the OmniFile section points to the APK in a GitHub release. The link lives in `assets/site.js`.
+
+When you upload a new release APK:
+
+1. Open `assets/site.js` and change `apkUrl` to the new release asset link:
+
+```js
+apkUrl: "https://github.com/VARUN122134/pyrose-apps/releases/download/v1.1.0-omnifile/app-debug.apk",
+```
+
+2. In `index.html`, update the text under the button (version and size) if they changed:
+
+```html
+<p class="play-note apk-note" data-apk-note>Direct APK install. Version 1.0.0. About 88 MB.</p>
+```
+
+3. Optional: change the `download` file name on the same button in `index.html`.
+
+4. Commit and push to `main`. GitHub Pages publishes the change in about a minute.
+
+To hide the button, set `apkUrl` to `""`. This also hides the line under it.
 
 ## Add a future app
 
@@ -144,3 +168,4 @@ The site also works on any other static host (Netlify, Cloudflare Pages, Vercel,
 - Do not add app features, prices, release dates or download links that do not exist.
 - Do not say an app is on Google Play until it is live there.
 - Keep the "not on Google Play yet" note until the button is switched on.
+- Keep the APK note (version and size) correct when you upload a new APK. It is a debug build, so say so if you mention the build type.
